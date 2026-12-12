@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="dcCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1729"/>
+      <stop offset="1" stop-color="#1E3154"/>
+    </linearGradient>
+    <linearGradient id="dcSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF2FF"/>
+      <stop offset="1" stop-color="#9FB6D8"/>
+    </linearGradient>
+    <linearGradient id="dcSafe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42E6A4"/>
+      <stop offset="1" stop-color="#19B57A"/>
+    </linearGradient>
+    <linearGradient id="dcAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F6C079"/>
+      <stop offset="1" stop-color="#E39A3F"/>
+    </linearGradient>
+    <linearGradient id="dcInfo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FC0FF"/>
+      <stop offset="1" stop-color="#5A8FE0"/>
+    </linearGradient>
+    <linearGradient id="dcUsed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E8BBC"/>
+      <stop offset="1" stop-color="#44597E"/>
+    </linearGradient>
+    <radialGradient id="dcGlow" cx="0.18" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="dcBar">
+      <rect x="70" y="214" width="236" height="16" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="638" height="298" rx="24" fill="url(#dcCard)"/>
+  <rect x="1" y="1" width="638" height="298" rx="24" fill="url(#dcGlow)"/>
+  <rect x="1" y="1" width="638" height="298" rx="24" fill="none" stroke="#3C587F" stroke-width="1.5"/>
+
+  <g fill="none" stroke="url(#dcSteel)">
+    <circle cx="126" cy="126" r="46" stroke-width="6" stroke-opacity="0.5"/>
+    <circle cx="126" cy="126" r="31" stroke-width="5" stroke-opacity="0.34"/>
+    <circle cx="126" cy="126" r="17" stroke-width="4" stroke-opacity="0.26"/>
+  </g>
+  <path d="M133.99 80.70 A46 46 0 0 1 169.23 110.27 L144.79 119.16 A20 20 0 0 0 129.47 106.30 Z" fill="url(#dcSafe)" fill-opacity="0.85"/>
+  <circle cx="126" cy="126" r="7.5" fill="url(#dcSteel)"/>
+
+  <rect x="70" y="214" width="236" height="16" rx="8" fill="#1B2A45" stroke="#3C587F" stroke-width="1"/>
+  <g clip-path="url(#dcBar)">
+    <rect x="70" y="214" width="108" height="16" fill="url(#dcUsed)"/>
+    <rect x="178" y="214" width="56" height="16" fill="url(#dcSafe)"/>
+    <rect x="234" y="214" width="18" height="16" fill="url(#dcAmber)"/>
+  </g>
+
+  <circle cx="204" cy="126" r="3.5" fill="url(#dcSteel)" fill-opacity="0.3"/>
+  <circle cx="226" cy="126" r="3.5" fill="url(#dcSteel)" fill-opacity="0.5"/>
+  <circle cx="248" cy="126" r="3.5" fill="url(#dcSteel)" fill-opacity="0.7"/>
+
+  <path d="M330 76 L374 96 V140 C374 168 356 182 330 190 C304 182 286 168 286 140 V96 Z" fill="#17253F" stroke="url(#dcSteel)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M312 138 L326 154 L350 120" fill="none" stroke="url(#dcSafe)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M442 189 L458 246 L570 246 L586 189 Z" fill="#17253F" stroke="#7E97BB" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="436" y="176" width="156" height="13" rx="6.5" fill="#22375C" stroke="#9FB6D8" stroke-width="3"/>
+  <rect x="462" y="206" width="28" height="24" rx="5" fill="url(#dcInfo)" fill-opacity="0.85"/>
+  <rect x="500" y="206" width="28" height="24" rx="5" fill="url(#dcInfo)" fill-opacity="0.6"/>
+  <rect x="538" y="206" width="28" height="24" rx="5" fill="url(#dcInfo)" fill-opacity="0.4"/>
+
+  <path d="M590 172 C 590 62, 366 34, 186 82" fill="none" stroke="url(#dcSafe)" stroke-width="6" stroke-linecap="round" stroke-opacity="0.9"/>
+  <path d="M186 82 L200.8 67.7 L206.0 87.1 Z" fill="#42E6A4"/>
+</svg>
