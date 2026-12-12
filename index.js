@@ -102,6 +102,7 @@ const DEFAULTS = {
   maxBatchFiles: 50000,
   maxBatchBytes: 21474836480,
   discoverApps: true,
+  language: 'auto',
 }
 
 const ConfigSchema = Type.Object({
@@ -115,6 +116,7 @@ const ConfigSchema = Type.Object({
   allowUserFileDeletion: Type.Optional(Type.Boolean({ description: '是否允许手动隔离用户文档目录里的文件（默认拒绝）。' })),
   allowHuge: Type.Optional(Type.Boolean({ description: '是否允许处理单文件 ≥ 8 GiB（默认跳过并在结果里标 truncated）。' })),
   discoverApps: Type.Optional(Type.Boolean({ description: '是否按目录名自动发现任意应用的缓存/旧版本/大件数据（默认 true；发现的类别均为需确认、默认不勾）。' })),
+  language: Type.Optional(Type.Union([Type.Literal('auto'), Type.Literal('zh'), Type.Literal('en')], { description: 'Host 产出文案的语言：auto（跟随系统）/ zh / en。默认 auto。' })),
   bigFileMinMB: Type.Optional(Type.Number({ minimum: 1, maximum: 102400, description: '大文件分析默认的最小 MB。' })),
   maxBatchFiles: Type.Optional(Type.Number({ minimum: 1, maximum: 500000, description: '单批最多处理多少个文件。' })),
   maxBatchBytes: Type.Optional(Type.Number({ minimum: 1048576, maximum: 1099511627776, description: '单批最多处理多少字节。' })),
@@ -593,6 +595,7 @@ export function apply(ctx, config) {
     cfg.disabledCategories = Array.isArray(cfg.disabledCategories) ? cfg.disabledCategories : []
     cfg.protectedPaths = Array.isArray(cfg.protectedPaths) ? cfg.protectedPaths : []
     cfg.extraCachePaths = Array.isArray(cfg.extraCachePaths) ? cfg.extraCachePaths : []
+    cfg.language = cfg.language === 'zh' || cfg.language === 'en' ? cfg.language : 'auto'
   }
 
   function assignConfig(source) {

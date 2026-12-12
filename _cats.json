@@ -1,0 +1,930 @@
+[
+ {
+  "id": "user-temp",
+  "group": "temp",
+  "risk": "safe",
+  "title": "用户临时文件",
+  "reason": "用户临时目录里的过期文件、安装残留与程序解压中间产物。",
+  "detail": "删除不会影响已安装程序；正在被占用的文件会被跳过，系统与程序会按需重建临时目录。"
+ },
+ {
+  "id": "dsh-spill",
+  "group": "temp",
+  "risk": "safe",
+  "title": "会话临时转储",
+  "reason": "DSH 会话临时转储目录，用于中转大块工具输出。",
+  "detail": "删除后正在运行的会话可能丢失临时输出；已结束会话的转储可安全清理。"
+ },
+ {
+  "id": "windows-temp",
+  "group": "temp",
+  "risk": "safe",
+  "title": "系统临时文件",
+  "reason": "Windows 系统临时目录（%SystemRoot%\\Temp）里的过期文件。",
+  "detail": "清理需要管理员权限；正在使用的文件会被跳过，系统会自行重建。"
+ },
+ {
+  "id": "crash-dumps",
+  "group": "temp",
+  "risk": "safe",
+  "title": "崩溃转储",
+  "reason": "程序崩溃后留下的转储文件，通常体积较大且只在排查问题时有用。",
+  "detail": "删除后无法再分析对应程序的崩溃现场；已安装程序运行不受影响。"
+ },
+ {
+  "id": "wer-reports",
+  "group": "temp",
+  "risk": "safe",
+  "title": "Windows 错误报告",
+  "reason": "Windows 错误报告（WER）队列与归档缓存。",
+  "detail": "删除后不影响系统运行，只是丢失历史错误报告；ProgramData 部分的清理需要管理员权限。"
+ },
+ {
+  "id": "thumbnails",
+  "group": "system",
+  "risk": "safe",
+  "title": "缩略图与图标缓存",
+  "reason": "资源管理器缩略图与图标缓存数据库。",
+  "detail": "删除后首次打开文件夹会重新生成缩略图，可能短暂变慢；不会丢失原图。"
+ },
+ {
+  "id": "edge-cache",
+  "group": "browser",
+  "risk": "safe",
+  "title": "Edge 浏览器缓存",
+  "reason": "Microsoft Edge 各配置文件的网页缓存、着色器缓存与代码缓存。",
+  "detail": "删除后网页首次加载会略慢；登录状态、书签与历史保存在别的文件里，不受影响。"
+ },
+ {
+  "id": "chrome-cache",
+  "group": "browser",
+  "risk": "safe",
+  "title": "Chrome 浏览器缓存",
+  "reason": "Google Chrome 各配置文件的网页缓存、着色器缓存与代码缓存。",
+  "detail": "删除后网页首次加载会略慢；登录状态、书签与历史不受影响。"
+ },
+ {
+  "id": "firefox-cache",
+  "group": "browser",
+  "risk": "safe",
+  "title": "Firefox 浏览器缓存",
+  "reason": "Firefox 各配置文件的 cache2 网页缓存。",
+  "detail": "删除后网页首次加载会略慢；登录状态与书签不受影响。"
+ },
+ {
+  "id": "gpu-cache",
+  "group": "gpu",
+  "risk": "safe",
+  "title": "显卡着色器缓存",
+  "reason": "NVIDIA / AMD / Intel 与 Direct3D 编译后的着色器缓存。",
+  "detail": "删除后游戏与图形程序首次运行需要重新编译着色器，可能卡顿一次，之后恢复。"
+ },
+ {
+  "id": "npm-cache",
+  "group": "dev",
+  "risk": "safe",
+  "title": "npm 缓存",
+  "reason": "npm 的内容寻址缓存（_cacache）。",
+  "detail": "删除后再次安装依赖需要重新下载；不会删除 node_modules 或全局包。"
+ },
+ {
+  "id": "pip-cache",
+  "group": "dev",
+  "risk": "safe",
+  "title": "pip 缓存",
+  "reason": "pip 下载的 wheel / sdist 缓存。",
+  "detail": "删除后重新安装 Python 包需要重新下载；已安装的包不受影响。"
+ },
+ {
+  "id": "yarn-cache",
+  "group": "dev",
+  "risk": "safe",
+  "title": "Yarn 缓存",
+  "reason": "Yarn 的包缓存。",
+  "detail": "删除后重新安装依赖需要重新下载；已安装的依赖不受影响。"
+ },
+ {
+  "id": "pnpm-store",
+  "group": "dev",
+  "risk": "review",
+  "title": "pnpm 内容仓库",
+  "reason": "pnpm 的全局内容寻址仓库，体积常达数 GB。",
+  "detail": "删除后所有 pnpm 项目需要重新拉取依赖；如果仍在用 pnpm，建议保留或先确认。"
+ },
+ {
+  "id": "vscode-cache",
+  "group": "dev",
+  "risk": "safe",
+  "title": "VS Code 缓存",
+  "reason": "VS Code 的缓存、GPU 缓存、日志与崩溃转储。",
+  "detail": "删除后首次启动会略慢；设置、扩展与工作区记录保存在其它目录，不受影响。"
+ },
+ {
+  "id": "cursor-cache",
+  "group": "dev",
+  "risk": "safe",
+  "title": "Cursor 缓存",
+  "reason": "Cursor 编辑器的缓存、GPU 缓存、日志与崩溃转储。",
+  "detail": "删除后首次启动会略慢；设置与扩展保存在其它目录，不受影响。"
+ },
+ {
+  "id": "windows-logs",
+  "group": "system",
+  "risk": "review",
+  "title": "Windows 日志",
+  "reason": "Windows 系统日志目录（%SystemRoot%\\Logs）的历史日志。",
+  "detail": "删除后丢失排障用历史日志；当前日志与系统运行不受影响，需要管理员权限。"
+ },
+ {
+  "id": "update-download",
+  "group": "system",
+  "risk": "review",
+  "title": "更新下载缓存",
+  "reason": "Windows 更新已下载并安装完成的安装包缓存。",
+  "detail": "删除后不影响已安装更新；若系统需要回滚更新会重新下载。需要管理员权限。"
+ },
+ {
+  "id": "prefetch",
+  "group": "system",
+  "risk": "review",
+  "title": "预读文件",
+  "reason": "Windows 预读（Prefetch）文件，用于加速常用程序启动。",
+  "detail": "删除后常用程序首次启动可能略慢，系统会重新生成；需要管理员权限。"
+ },
+ {
+  "id": "minidumps",
+  "group": "system",
+  "risk": "review",
+  "title": "内核小转储",
+  "reason": "系统蓝屏时生成的内核小转储文件。",
+  "detail": "删除后无法再分析历史蓝屏；系统运行不受影响，需要管理员权限。"
+ },
+ {
+  "id": "downloads-installers",
+  "group": "app",
+  "risk": "review",
+  "title": "下载目录里的旧安装包",
+  "reason": "下载目录中放置超过 30 天的安装包与压缩包。",
+  "detail": "安装包通常已用完；删除后如需重装要重新下载。只匹配 .exe/.msi/.msix/.zip/.7z/.rar/.iso/.dmg/.pkg。"
+ },
+ {
+  "id": "recyclebin",
+  "group": "info",
+  "risk": "info",
+  "title": "回收站",
+  "reason": "各磁盘回收站占用的空间（含已删除文件与残留）。",
+  "detail": "这里只统计大小，绝不自动清理；请通过资源管理器清空回收站。"
+ },
+ {
+  "id": "windows-old",
+  "group": "info",
+  "risk": "info",
+  "title": "旧系统备份",
+  "reason": "升级 Windows 后保留的 Windows.old 旧系统备份。",
+  "detail": "只统计大小，绝不自动清理；如需删除请在「设置 → 系统 → 存储」中操作。"
+ },
+ {
+  "id": "hiberfil",
+  "group": "info",
+  "risk": "info",
+  "title": "休眠文件",
+  "reason": "系统休眠文件 hiberfil.sys，大小通常等于内存容量。",
+  "detail": "只统计大小；禁用休眠（powercfg /h off）由用户自行决定，插件不会删除。"
+ },
+ {
+  "id": "pagefile",
+  "group": "info",
+  "risk": "info",
+  "title": "虚拟内存文件",
+  "reason": "系统页面文件与交换文件（pagefile.sys / swapfile.sys）。",
+  "detail": "只统计大小；这是运行中的系统文件，永远不会被清理。"
+ },
+ {
+  "id": "wechat-files",
+  "group": "app",
+  "risk": "info",
+  "title": "微信文件目录",
+  "reason": "微信接收的文件与聊天缓存（可能包含重要资料）。",
+  "detail": "只统计大小，绝不自动清理；请在微信内自行管理聊天文件。"
+ },
+ {
+  "id": "qq-files",
+  "group": "app",
+  "risk": "info",
+  "title": "QQ 文件目录",
+  "reason": "QQ 接收的文件目录（可能包含重要资料）。",
+  "detail": "只统计大小，绝不自动清理；请在 QQ 内自行管理文件。"
+ },
+ {
+  "id": "dingtalk-cache",
+  "group": "app",
+  "risk": "info",
+  "title": "钉钉缓存",
+  "reason": "钉钉客户端的缓存与聊天附件目录。",
+  "detail": "只统计大小，绝不自动清理；请在钉钉客户端内清理缓存。"
+ },
+ {
+  "id": "wechat-log",
+  "group": "appcache",
+  "risk": "review",
+  "title": "微信 4.x 日志",
+  "reason": "微信 4.x 每天生成的 .xlog 运行日志。",
+  "detail": "日志用于排障，删除不影响聊天记录；正在运行的微信可能占用当前日志，会被跳过。"
+ },
+ {
+  "id": "wechat-chat-files",
+  "group": "appcache",
+  "risk": "review",
+  "title": "微信聊天文件与缓存",
+  "reason": "微信 4.x 账号目录下的 cache/temp/msg（收到的图片、文件、视频等附件）。",
+  "detail": "只清缓存与消息附件，绝不碰 db_storage（聊天数据库）与 all_users（登录）；删除后历史聊天里的图片/文件会打不开。"
+ },
+ {
+  "id": "dingtalk-logs",
+  "group": "appcache",
+  "risk": "review",
+  "title": "钉钉日志与崩溃转储",
+  "reason": "钉钉 gaea/Main 日志、holmes 日志与本地崩溃转储。",
+  "detail": "日志可安全清理；正在运行的钉钉会锁住当前文件，被占用的会跳过。"
+ },
+ {
+  "id": "dingtalk-cef-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "钉钉浏览器内核缓存",
+  "reason": "钉钉/钉钉直播使用的 CEF 缓存（Service Worker、Cache、Code Cache、GPUCache）。",
+  "detail": "纯缓存，可按需重建；不碰聊天数据库与本地存储。退出钉钉后清理最干净。"
+ },
+ {
+  "id": "dingtalk-upgrade-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "钉钉升级包缓存",
+  "reason": "钉钉文档同步组件下载的升级包与旧版本文件。",
+  "detail": "删除后需要时会重新下载；不会影响已安装能力。"
+ },
+ {
+  "id": "cloudmusic-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "网易云音乐缓存与日志",
+  "reason": "网易云音乐的 Cache/Temp 与运行日志（不含 Library 资料库数据库）。",
+  "detail": "缓存会按需重新生成；资料库与下载管理数据不在清理范围。"
+ },
+ {
+  "id": "traecn-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Trae CN 缓存与日志",
+  "reason": "Trae CN 的 logs / CachedData / Cache。",
+  "detail": "只清缓存与日志，不动 User 配置、工作区与会话数据。"
+ },
+ {
+  "id": "trae-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Trae 缓存与日志",
+  "reason": "Trae 的 logs / CachedData / Cache / GPUCache。",
+  "detail": "只清缓存与日志，不动 User 配置与会话数据。"
+ },
+ {
+  "id": "qoder-app-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Qoder 缓存与日志",
+  "reason": "Qoder 桌面端的 Cache / logs / Code Cache / GPUCache。",
+  "detail": "只清缓存与日志；不动 User 配置与工作区。"
+ },
+ {
+  "id": "codebuddy-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "CodeBuddy 缓存与崩溃报告",
+  "reason": "CodeBuddy 的 CrashReport / logs / CachedData / Cache。",
+  "detail": "崩溃报告与日志仅用于排障，可清；不动扩展与用户配置。"
+ },
+ {
+  "id": "codearts-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "CodeArts Agent 缓存",
+  "reason": "CodeArts Agent 的 Crashpad / CachedData / Cache。",
+  "detail": "只清缓存与崩溃转储；不动 WebStorage/User 数据。"
+ },
+ {
+  "id": "jetbrains-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "JetBrains IDE 缓存与索引",
+  "reason": "PyCharm 等 JetBrains IDE 的 caches / index / log / jcef_cache。",
+  "detail": "关闭 IDE 后清理最干净；下次打开会重建索引（首次会慢一些）。不动插件与配置。"
+ },
+ {
+  "id": "oconnect-cache",
+  "group": "appcache",
+  "risk": "review",
+  "title": "OPPO 互联缓存与日志",
+  "reason": "O+Connect 的 Cache / GPUCache 与 devicespace 临时文件（不含设备数据 pantaconnect）。",
+  "detail": "只清缓存与 temp；不碰设备连接数据与设备空间内容。"
+ },
+ {
+  "id": "flash-tool-logs",
+  "group": "appcache",
+  "risk": "review",
+  "title": "刷机工具日志与转储",
+  "reason": "Smart Phone Flash Tool 的 SP_FT_Logs / SP_FT_V6_Logs 转储。",
+  "detail": "仅排障用；删除需要管理员权限。"
+ },
+ {
+  "id": "windows-update-logs",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Windows 更新协调器日志",
+  "reason": "USOShared\\Logs 下的更新协调器 .etl 日志。",
+  "detail": "系统更新服务运行时会锁住文件，被占用的会跳过；需要管理员权限。"
+ },
+ {
+  "id": "vscode-old-versions",
+  "group": "legacy",
+  "risk": "review",
+  "title": "VS Code 旧版本目录",
+  "reason": "VS Code 更新后在 Programs\\Microsoft VS Code 留下的旧版本目录。",
+  "detail": "保留 updating_version 指向的版本与最新版本目录，只清其余旧版本；删除后当前版本启动不受影响，但失去回滚能力。"
+ },
+ {
+  "id": "qoder-old-versions",
+  "group": "legacy",
+  "risk": "review",
+  "title": "Qoder 旧版本目录",
+  "reason": "Qoder 更新缓存在 .qoder-versions 下的旧版本目录。",
+  "detail": "只保留语义版本最高的一个，其余旧版本删除；当前版本不受影响。"
+ },
+ {
+  "id": "githubdesktop-old-versions",
+  "group": "legacy",
+  "risk": "review",
+  "title": "GitHub Desktop 旧版本",
+  "reason": "GitHubDesktop 目录下的 app-x.y.z 旧版本。",
+  "detail": "只保留版本号最高的一个，旧版本目录删除不影响当前客户端。"
+ },
+ {
+  "id": "xmind-update-packages",
+  "group": "legacy",
+  "risk": "review",
+  "title": "Xmind 旧安装包",
+  "reason": "Xmind Electron 更新器下载的旧安装包 exe。",
+  "detail": "更新器下载缓存，删除后需要时会重新下载。"
+ },
+ {
+  "id": "greencore-update-package",
+  "group": "legacy",
+  "risk": "review",
+  "title": "GreenCore 更新包",
+  "reason": "GreenCore7z 版本目录里的 chrome.7z 更新包。",
+  "detail": "已解压后的更新包，删除后会按需重新下载；不动 greencore.dll。"
+ },
+ {
+  "id": "app-updater-installers",
+  "group": "legacy",
+  "risk": "review",
+  "title": "应用更新器安装包",
+  "reason": "桌面应用更新器下载的 installer.exe（GenieBuddy、Qoder 等）。",
+  "detail": "已下载的更新安装包，删除后下次更新会重新下载。"
+ },
+ {
+  "id": "nvidia-ota-packages",
+  "group": "legacy",
+  "risk": "review",
+  "title": "NVIDIA 驱动 OTA 包",
+  "reason": "NVIDIA App UpdateFramework 下载的驱动 OTA 包。",
+  "detail": "驱动已安装后该包仅用于回滚/重装；删除可释放空间，但失去一键回滚。需要管理员权限。"
+ },
+ {
+  "id": "intel-shader-cache",
+  "group": "legacy",
+  "risk": "review",
+  "title": "Intel 预编译着色器",
+  "reason": "Intel IGSDS 的 PrebuiltShaderBinaries 着色器预编译缓存。",
+  "detail": "会按需重建；可能被显卡驱动服务占用，被占用的文件会跳过。需要管理员权限。"
+ },
+ {
+  "id": "idm-temp-downloads",
+  "group": "appdata",
+  "risk": "review",
+  "title": "IDM 暂存下载数据",
+  "reason": "IDM 的 DwnlData 暂存数据（未完成/浏览器接管下载的中间文件）。",
+  "detail": "如果 IDM 里还有未完成的下载，删掉后需要重新下载；确认队列为空后再清。"
+ },
+ {
+  "id": "wps-addons-cache",
+  "group": "appdata",
+  "risk": "review",
+  "title": "WPS 组件库缓存",
+  "reason": "WPS 下载的在线组件与组件数据（addons\\pool、addons\\data）。",
+  "detail": "删除后部分在线功能会在使用时重新下载；若功能异常可用 WPS 修复/重装恢复。"
+ },
+ {
+  "id": "trae-solo-vm",
+  "group": "appdata",
+  "risk": "review",
+  "title": "TRAE SOLO Agent 沙箱数据",
+  "reason": "TRAE SOLO 的 ModularData\\ai-agent\\vm 沙箱数据。",
+  "detail": "历史 Agent 沙箱/运行环境会丢失，下次使用时重建；不影响已安装程序与账号配置。"
+ },
+ {
+  "id": "auto-appcache-assembly-57e0cf7a",
+  "group": "appcache",
+  "risk": "review",
+  "title": "assembly 缓存与日志",
+  "reason": "自动发现的「assembly」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-ccache-5c04925c",
+  "group": "appcache",
+  "risk": "review",
+  "title": "ccache 缓存与日志",
+  "reason": "自动发现的「ccache」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-codebuddyextension-4a14db8a",
+  "group": "appcache",
+  "risk": "review",
+  "title": "CodeBuddyExtension 缓存与日志",
+  "reason": "自动发现的「CodeBuddyExtension」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-dingtalk-108-36a4e281",
+  "group": "appcache",
+  "risk": "review",
+  "title": "DingTalk_108 缓存与日志",
+  "reason": "自动发现的「DingTalk_108」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-dingtalk-133-c48635e1",
+  "group": "appcache",
+  "risk": "review",
+  "title": "DingTalk_133 缓存与日志",
+  "reason": "自动发现的「DingTalk_133」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-dingtalk-91-94f6aac8",
+  "group": "appcache",
+  "risk": "review",
+  "title": "DingTalk_91 缓存与日志",
+  "reason": "自动发现的「DingTalk_91」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-hm-plugin-nodejs-7cf70d6f",
+  "group": "appcache",
+  "risk": "review",
+  "title": "hm-plugin-nodejs 缓存与日志",
+  "reason": "自动发现的「hm-plugin-nodejs」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-hskddns-d6df1ebf",
+  "group": "appcache",
+  "risk": "review",
+  "title": "HskDDNS 缓存与日志",
+  "reason": "自动发现的「HskDDNS」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-hyclock-8c8a2e55",
+  "group": "appcache",
+  "risk": "review",
+  "title": "HYClock 缓存与日志",
+  "reason": "自动发现的「HYClock」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-installassistidm-idm-d44cad72",
+  "group": "appcache",
+  "risk": "review",
+  "title": "InstallAssistidm.idm 缓存与日志",
+  "reason": "自动发现的「InstallAssistidm.idm」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-netbeans-0ad4d1c3",
+  "group": "appcache",
+  "risk": "review",
+  "title": "NetBeans 缓存与日志",
+  "reason": "自动发现的「NetBeans」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-node-addon-native-custom-loader-ceaf3530",
+  "group": "appcache",
+  "risk": "review",
+  "title": "node-addon-native-custom-loader 缓存与日志",
+  "reason": "自动发现的「node-addon-native-custom-loader」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-npm-cache-30f9a2ee",
+  "group": "appcache",
+  "risk": "review",
+  "title": "npm-cache 缓存与日志",
+  "reason": "自动发现的「npm-cache」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-onedrive-3762edb8",
+  "group": "appcache",
+  "risk": "review",
+  "title": "OneDrive 缓存与日志",
+  "reason": "自动发现的「OneDrive」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-qtquickapplication1-aa32b91a",
+  "group": "appcache",
+  "risk": "review",
+  "title": "QtQuickApplication1 缓存与日志",
+  "reason": "自动发现的「QtQuickApplication1」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-todesk-92329e34",
+  "group": "appcache",
+  "risk": "review",
+  "title": "ToDesk 缓存与日志",
+  "reason": "自动发现的「ToDesk」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-xwalk-c6a9cb0e",
+  "group": "appcache",
+  "risk": "review",
+  "title": "xwalk 缓存与日志",
+  "reason": "自动发现的「xwalk」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-zuoyebang-0fe85c34",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Zuoyebang 缓存与日志",
+  "reason": "自动发现的「Zuoyebang」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-adobe-c6255b49",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Adobe 缓存与日志",
+  "reason": "自动发现的「Adobe」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-alimail-standard-f0f445ff",
+  "group": "appcache",
+  "risk": "review",
+  "title": "alimail-standard 缓存与日志",
+  "reason": "自动发现的「alimail-standard」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-baiduyunguanjia-162137f8",
+  "group": "appcache",
+  "risk": "review",
+  "title": "BaiduYunGuanjia 缓存与日志",
+  "reason": "自动发现的「BaiduYunGuanjia」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-code-43020618",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Code 缓存与日志",
+  "reason": "自动发现的「Code」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-codearts-agent-afaa0c5e",
+  "group": "appcache",
+  "risk": "review",
+  "title": "codearts-agent 缓存与日志",
+  "reason": "自动发现的「codearts-agent」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-codebuddy-cn-ae036c55",
+  "group": "appcache",
+  "risk": "review",
+  "title": "CodeBuddy CN 缓存与日志",
+  "reason": "自动发现的「CodeBuddy CN」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-com-qodercn-app-stable-6eadf4a4",
+  "group": "appcache",
+  "risk": "review",
+  "title": "com.qodercn.app.stable 缓存与日志",
+  "reason": "自动发现的「com.qodercn.app.stable」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-cursor-2a5c5ee9",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Cursor 缓存与日志",
+  "reason": "自动发现的「Cursor」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-dinglive-49a803ac",
+  "group": "appcache",
+  "risk": "review",
+  "title": "dinglive 缓存与日志",
+  "reason": "自动发现的「dinglive」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-expert-6c192712",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Expert 缓存与日志",
+  "reason": "自动发现的「Expert」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-github-desktop-baf9b02e",
+  "group": "appcache",
+  "risk": "review",
+  "title": "GitHub Desktop 缓存与日志",
+  "reason": "自动发现的「GitHub Desktop」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-goldminer3-ed596fff",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Goldminer3 缓存与日志",
+  "reason": "自动发现的「Goldminer3」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-interview-6a00d16a",
+  "group": "appcache",
+  "risk": "review",
+  "title": "interview 缓存与日志",
+  "reason": "自动发现的「interview」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-jsbasic-8a2d0c44",
+  "group": "appcache",
+  "risk": "review",
+  "title": "JsBasic 缓存与日志",
+  "reason": "自动发现的「JsBasic」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-lantern-55c0cd82",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Lantern 缓存与日志",
+  "reason": "自动发现的「Lantern」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-liteav-47b8d32c",
+  "group": "appcache",
+  "risk": "review",
+  "title": "liteav 缓存与日志",
+  "reason": "自动发现的「liteav」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-ludashi-bbdfbe75",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Ludashi 缓存与日志",
+  "reason": "自动发现的「Ludashi」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-microsoft-visual-studio-93db147e",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Microsoft Visual Studio 缓存与日志",
+  "reason": "自动发现的「Microsoft Visual Studio」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-mmreminder-9e2647a4",
+  "group": "appcache",
+  "risk": "review",
+  "title": "MMReminder 缓存与日志",
+  "reason": "自动发现的「MMReminder」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-o-connect-bbe2444d",
+  "group": "appcache",
+  "risk": "review",
+  "title": "O+Connect 缓存与日志",
+  "reason": "自动发现的「O+Connect」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-postman-a8f5b003",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Postman 缓存与日志",
+  "reason": "自动发现的「Postman」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-qq-fbb5f4b4",
+  "group": "appcache",
+  "risk": "review",
+  "title": "QQ 缓存与日志",
+  "reason": "自动发现的「QQ」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-qq-guild-222e7612",
+  "group": "appcache",
+  "risk": "review",
+  "title": "qq_guild 缓存与日志",
+  "reason": "自动发现的「qq_guild」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-sodamusic-4ba52f57",
+  "group": "appcache",
+  "risk": "review",
+  "title": "SodaMusic 缓存与日志",
+  "reason": "自动发现的「SodaMusic」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-student-30435e91",
+  "group": "appcache",
+  "risk": "review",
+  "title": "student 缓存与日志",
+  "reason": "自动发现的「student」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-tencent-bc539086",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Tencent 缓存与日志",
+  "reason": "自动发现的「Tencent」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-trae-cn-19ad6488",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Trae CN 缓存与日志",
+  "reason": "自动发现的「Trae CN」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-tskp-workspace-9e974b63",
+  "group": "appcache",
+  "risk": "review",
+  "title": "tskp_workspace 缓存与日志",
+  "reason": "自动发现的「tskp_workspace」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-typora-673f646c",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Typora 缓存与日志",
+  "reason": "自动发现的「Typora」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-visual-studio-setup-5cdb098d",
+  "group": "appcache",
+  "risk": "review",
+  "title": "Visual Studio Setup 缓存与日志",
+  "reason": "自动发现的「Visual Studio Setup」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-wmpf-91e777a6",
+  "group": "appcache",
+  "risk": "review",
+  "title": "WMPF 缓存与日志",
+  "reason": "自动发现的「WMPF」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-wxdrive-e6c6f5f6",
+  "group": "appcache",
+  "risk": "review",
+  "title": "WXDrive 缓存与日志",
+  "reason": "自动发现的「WXDrive」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-yiwanzhushou-6eec44da",
+  "group": "appcache",
+  "risk": "review",
+  "title": "yiwanzhushou 缓存与日志",
+  "reason": "自动发现的「yiwanzhushou」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-zyb-3529b403",
+  "group": "appcache",
+  "risk": "review",
+  "title": "zyb 缓存与日志",
+  "reason": "自动发现的「zyb」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-app-c790f843",
+  "group": "appcache",
+  "risk": "review",
+  "title": "东财掘金量化终端 缓存与日志",
+  "reason": "自动发现的「东财掘金量化终端」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-appcache-app-6fb02756",
+  "group": "appcache",
+  "risk": "review",
+  "title": "微信开发者工具 缓存与日志",
+  "reason": "自动发现的「微信开发者工具」缓存/日志目录。",
+  "detail": "按目录名（cache/log/temp/crash 等）自动发现，删除后应用会按需重建；数据库文件会被强制跳过。"
+ },
+ {
+  "id": "auto-legacy-soda-music-82732f5b",
+  "group": "legacy",
+  "risk": "review",
+  "title": "Soda Music 旧版本目录",
+  "reason": "自动发现「Soda Music」保留了多个版本目录，可清理旧版本。",
+  "detail": "保留最新/最高版本「3.4.0」，只清其余旧版本目录；删除后当前版本仍可用，但会失去回滚能力。"
+ },
+ {
+  "id": "auto-legacy-deepseek-aidsh-desktop-updater-5f4a591b",
+  "group": "legacy",
+  "risk": "review",
+  "title": "@deepseek-aidsh-desktop-updater 更新/安装包",
+  "reason": "自动发现「@deepseek-aidsh-desktop-updater」目录里下载好的更新/安装包。",
+  "detail": "已下载的安装包，删除后需要时会重新下载。"
+ },
+ {
+  "id": "auto-legacy-alimail-standard-updater-88c9b853",
+  "group": "legacy",
+  "risk": "review",
+  "title": "alimail-standard-updater 更新/安装包",
+  "reason": "自动发现「alimail-standard-updater」目录里下载好的更新/安装包。",
+  "detail": "已下载的安装包，删除后需要时会重新下载。"
+ },
+ {
+  "id": "auto-legacy-interview-updater-fa325ce5",
+  "group": "legacy",
+  "risk": "review",
+  "title": "interview-updater 更新/安装包",
+  "reason": "自动发现「interview-updater」目录里下载好的更新/安装包。",
+  "detail": "已下载的安装包，删除后需要时会重新下载。"
+ },
+ {
+  "id": "auto-legacy-qq-chat-updater-a6a40f72",
+  "group": "legacy",
+  "risk": "review",
+  "title": "qq-chat-updater 更新/安装包",
+  "reason": "自动发现「qq-chat-updater」目录里下载好的更新/安装包。",
+  "detail": "已下载的安装包，删除后需要时会重新下载。"
+ },
+ {
+  "id": "auto-legacy-student-updater-83381b5e",
+  "group": "legacy",
+  "risk": "review",
+  "title": "student-updater 更新/安装包",
+  "reason": "自动发现「student-updater」目录里下载好的更新/安装包。",
+  "detail": "已下载的安装包，删除后需要时会重新下载。"
+ },
+ {
+  "id": "auto-legacy-xmind-updater-e9ba9c85",
+  "group": "legacy",
+  "risk": "review",
+  "title": "xmind-updater 更新/安装包",
+  "reason": "自动发现「xmind-updater」目录里下载好的更新/安装包。",
+  "detail": "已下载的安装包，删除后需要时会重新下载。"
+ },
+ {
+  "id": "auto-appdata-com-qodercn-app-stable-dbd2c9fb",
+  "group": "appdata",
+  "risk": "review",
+  "title": "com.qodercn.app.stable 应用数据（需确认）",
+  "reason": "自动发现的「com.qodercn.app.stable」大件数据目录（download/addons/vm/sandbox/backup 等）。",
+  "detail": "可能是下载缓存、组件包或沙箱数据；确认后移入隔离区仍可整批撤销，数据库与镜像文件会被跳过。"
+ }
+]

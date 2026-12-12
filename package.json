@@ -1,6 +1,6 @@
 {
   "name": "@ouyangqiusheng/dsh-disk-cleaner",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "module",
   "description": "Windows 磁盘清理插件：只清理已知缓存、临时文件、日志与残留，默认移入可撤销的隔离区，绝不触碰文档、桌面、会话与系统文件；内置 54 个类别，并提供大文件分析、重复文件侦探、空间地图与清理历史。仅 Windows，磁盘数据只在本机读取。",
   "license": "MIT",
@@ -16,6 +16,7 @@
   },
   "files": [
     "index.js",
+    "i18n.js",
     "store.js",
     "engine.js",
     "policy.js",

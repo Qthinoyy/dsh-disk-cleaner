@@ -17,6 +17,7 @@ import path from 'node:path';
 import { Writable, promises as streamPromises } from 'node:stream';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { localizeCategory, localizeReason, localizeText, resolveLanguage } from './i18n.js';
 
 import {
   allowedExtensionsFor,
@@ -1453,10 +1454,11 @@ function rootsFor(def, env) {
 /** 静态类别元数据（含 rootTemplates 与展开后的 roots，不扫描）。 */
 export function listCategories(env, config = {}) {
   const resolved = resolveEnv(env || {});
+  const lang = resolveLanguage(config);
   const categories = [];
   for (const def of CATEGORY_DEFS) {
     const rootTemplates = templatesFor(def, resolved);
-    categories.push({
+    categories.push(localizeCategory({
       id: def.id,
       title: def.title,
       group: def.group,
@@ -1472,7 +1474,7 @@ export function listCategories(env, config = {}) {
       forbidExtensions: Array.isArray(def.forbidExtensions) ? def.forbidExtensions.slice() : [],
       dynamic: typeof def.rootsFn === 'function',
       scan: null,
-    });
+    }, lang));
   }
 
   // 用户通过 config.extraCachePaths 追加的自定义缓存目录：默认不勾选（risk=review），
@@ -1484,7 +1486,7 @@ export function listCategories(env, config = {}) {
   );
   if (extraRoots.length > 0) {
     const minAge = num(config.minAgeDays) > 0 ? num(config.minAgeDays) : 7;
-    categories.push({
+    categories.push(localizeCategory({
       id: 'extra-cache',
       title: '自定义缓存目录',
       group: 'dev',
@@ -1498,14 +1500,14 @@ export function listCategories(env, config = {}) {
       roots: extraRoots,
       rootTemplates: [],
       scan: null,
-    });
+    }, lang));
   }
 
   // 自动发现的应用数据类别（三档功能的通用版）：缓存/日志、旧版本/更新包、大件应用数据。
   // 全部 review、默认不勾，且与上面的显式类别按 roots 去重。
   if (!config || config.discoverApps !== false) {
     try {
-      for (const auto of discoverAutoCategories(resolved, categories)) categories.push(auto);
+      for (const auto of discoverAutoCategories(resolved, categories)) categories.push(localizeCategory(auto, lang));
     } catch (error) {
       /* 自动发现失败不能影响内置类别；排障时可用环境变量打开告警 */
       if (process.env.DSH_DISK_CLEANER_DEBUG) console.error('[dsh-disk-cleaner] discover failed:', error);
@@ -1701,6 +1703,7 @@ export async function scanCategories(options = {}) {
   const startedAt = Date.now();
   const env = resolveEnv(options.env || {});
   const config = options.config && typeof options.config === 'object' ? options.config : {};
+  const lang = resolveLanguage(config);
   const signal = options.signal;
   const progress = createProgress(options.onProgress);
   const infoBudgetMs = options.infoBudgetMs === undefined ? DEFAULT_INFO_BUDGET_MS : num(options.infoBudgetMs);
@@ -1765,14 +1768,16 @@ export async function scanCategories(options = {}) {
     if (scan.notes.length > 0) {
       warnings.push({
         code: 'partial-scan',
-        text: `${category.title}：${scan.notes.join('；')}`,
+        text: localizeText(`${category.title}：${scan.notes.join('；')}`, lang),
         level: 'warn',
       });
     }
     if (scan.errors.length > 0) {
       warnings.push({
         code: 'scan-errors',
-        text: `${category.title}：${scan.errors.length} 处目录或文件无法读取（权限或占用），已跳过`,
+        text: lang === 'en'
+          ? `${category.title}: ${scan.errors.length} directories or files could not be read (permissions or in use); skipped`
+          : `${category.title}：${scan.errors.length} 处目录或文件无法读取（权限或占用），已跳过`,
         level: 'info',
       });
     }
@@ -1792,7 +1797,10 @@ export async function scanCategories(options = {}) {
     categories: results,
     totals,
     warnings,
-    protected: { count: deniedTotal, samples: samples.slice(0, 10) },
+    protected: {
+      count: deniedTotal,
+      samples: samples.slice(0, 10).map((sample) => ({ ...sample, reason: localizeReason(sample.reason, lang) })),
+    },
     startedAt,
     finishedAt: Date.now(),
   };
