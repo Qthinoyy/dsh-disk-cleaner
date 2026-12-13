@@ -1,74 +1,74 @@
 {
-  "name": "@ouyangqiusheng/dsh-disk-cleaner",
-  "version": "1.4.0",
-  "type": "module",
-  "description": "Windows 磁盘清理插件：只清理已知缓存、临时文件、日志与残留，默认移入可撤销的隔离区，绝不触碰文档、桌面、会话与系统文件；内置 54 个类别，并提供大文件分析、重复文件侦探、空间地图与清理历史。仅 Windows，磁盘数据只在本机读取。",
-  "license": "MIT",
-  "author": {
-    "name": "ouyangqiusheng"
-  },
-  "exports": {
-    ".": "./index.js",
-    "./client": "./client.js",
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "index.js",
-    "i18n.js",
-    "store.js",
-    "engine.js",
-    "policy.js",
-    "client.js",
-    "cordis.patch.yml",
-    "locale/*.json",
-    "docs",
-    "assets/",
-    "screenshots.json",
-    "icon.svg",
-    "README.md",
-    "INSTALL.md",
-    "CHANGELOG.md",
-    "CONTRACT.md",
-    "LICENSE",
-    "test"
-  ],
-  "scripts": {
-    "test": "node --test test/*.mjs"
-  },
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-locale"
-      ]
-    }
-  },
-  "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0",
-    "node": ">=22"
-  },
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "deepseek-harness",
-    "windows",
-    "disk",
-    "cleaner",
-    "cache",
-    "quarantine"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Qthinoyy/dsh-disk-cleaner.git"
-  },
-  "homepage": "https://github.com/Qthinoyy/dsh-disk-cleaner#readme",
-  "bugs": {
-    "url": "https://github.com/Qthinoyy/dsh-disk-cleaner/issues"
-  }
+    "name":  "@ouyangqiusheng/dsh-disk-cleaner",
+    "version":  "1.4.1",
+    "type":  "module",
+    "description":  "Windows 磁盘清理插件：只清理已知缓存、临时文件、日志与残留，默认移入可撤销的隔离区，绝不触碰文档、桌面、会话与系统文件；内置 54 个类别，并提供大文件分析、重复文件侦探、空间地图与清理历史。仅 Windows，磁盘数据只在本机读取。",
+    "license":  "MIT",
+    "author":  {
+                   "name":  "ouyangqiusheng"
+               },
+    "exports":  {
+                    ".":  "./index.js",
+                    "./client":  "./client.js",
+                    "./locale/*.json":  "./locale/*.json",
+                    "./icon":  "./icon.svg",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "index.js",
+                  "i18n.js",
+                  "store.js",
+                  "engine.js",
+                  "policy.js",
+                  "client.js",
+                  "cordis.patch.yml",
+                  "locale/*.json",
+                  "docs",
+                  "assets/",
+                  "screenshots.json",
+                  "icon.svg",
+                  "README.md",
+                  "INSTALL.md",
+                  "CHANGELOG.md",
+                  "CONTRACT.md",
+                  "LICENSE",
+                  "test"
+              ],
+    "scripts":  {
+                    "test":  "node --test test/*.mjs"
+                },
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           },
+                "client":  {
+                               "platform":  "web",
+                               "immediately":  true,
+                               "inject":  [
+                                              "@deepseek-ai/dsh-client-locale"
+                                          ]
+                           }
+            },
+    "engines":  {
+                    "node":  "\u003e=22",
+                    "dsh":  "\u003e=0.2.2-rc.5 \u003c0.3.0-0 || \u003e=0.3.0-0 \u003c0.4.0-0"
+                },
+    "keywords":  [
+                     "dsh",
+                     "dsh-plugin",
+                     "deepseek-harness",
+                     "windows",
+                     "disk",
+                     "cleaner",
+                     "cache",
+                     "quarantine"
+                 ],
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/Qthinoyy/dsh-disk-cleaner.git"
+                   },
+    "homepage":  "https://github.com/Qthinoyy/dsh-disk-cleaner#readme",
+    "bugs":  {
+                 "url":  "https://github.com/Qthinoyy/dsh-disk-cleaner/issues"
+             }
 }
